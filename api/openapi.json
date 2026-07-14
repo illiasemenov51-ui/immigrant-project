@@ -1,0 +1,381 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Immigo AI API",
+    "version": "0.1.0",
+    "description": "API contract for the Immigo AI MVP."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "Service status"
+          }
+        }
+      }
+    },
+    "/api/auth/providers": {
+      "get": {
+        "summary": "List supported auth providers",
+        "responses": {
+          "200": {
+            "description": "Auth providers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthProvidersResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "summary": "Get the current authenticated user",
+        "responses": {
+          "200": {
+            "description": "Authenticated session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated"
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register with email and password",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocalAuthRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created session"
+          },
+          "201": {
+            "description": "Created session"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Login with email and password",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocalAuthRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created session"
+          }
+        }
+      }
+    },
+    "/api/auth/oauth/{provider}": {
+      "post": {
+        "summary": "Exchange Google or Facebook auth profile for a session",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["google", "facebook"]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OAuthAuthRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created session"
+          },
+          "501": {
+            "description": "Provider planned but not enabled"
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "summary": "Refresh the current session",
+        "responses": {
+          "200": {
+            "description": "Refreshed session"
+          },
+          "401": {
+            "description": "No active session"
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "summary": "Log out and clear the session cookie",
+        "responses": {
+          "200": {
+            "description": "Logged out"
+          }
+        }
+      }
+    },
+    "/api/bootstrap": {
+      "get": {
+        "summary": "Load frontend bootstrap payload",
+        "responses": {
+          "200": {
+            "description": "Bootstrap context",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BootstrapResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/workflows": {
+      "get": {
+        "summary": "List available workflows",
+        "responses": {
+          "200": {
+            "description": "Workflows list"
+          }
+        }
+      }
+    },
+    "/api/workflows/{workflowId}": {
+      "get": {
+        "summary": "Get a workflow by id",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workflow payload"
+          },
+          "404": {
+            "description": "Workflow not found"
+          }
+        }
+      }
+    },
+    "/api/analyze/document": {
+      "post": {
+        "summary": "Mock document analysis entrypoint",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentAnalysisRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Document analysis result"
+          }
+        }
+      }
+    },
+    "/api/knowledge/poland": {
+      "get": {
+        "summary": "Poland knowledge base snapshot",
+        "responses": {
+          "200": {
+            "description": "Country knowledge payload"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BootstrapResponse": {
+        "type": "object",
+        "required": ["appContext", "workflows"],
+        "properties": {
+          "appContext": {
+            "$ref": "#/components/schemas/AppContext"
+          },
+          "workflows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Workflow"
+            }
+          }
+        }
+      },
+      "AppContext": {
+        "type": "object",
+        "required": ["productName", "country", "countryCode", "province", "lawVersion", "mode"],
+        "properties": {
+          "productName": { "type": "string" },
+          "country": { "type": "string" },
+          "countryCode": { "type": "string" },
+          "province": { "type": "string" },
+          "lawVersion": { "type": "string" },
+          "mode": { "type": "string" }
+        }
+      },
+      "Workflow": {
+        "type": "object",
+        "required": ["id", "title", "documentFields", "extraction", "expiration", "roadmap"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "statusLabel": { "type": "string" },
+          "riskTone": { "type": "string" },
+          "nextAction": { "type": "string" }
+        }
+      },
+      "AuthProvidersResponse": {
+        "type": "object",
+        "required": ["status", "providers"],
+        "properties": {
+          "status": { "type": "string" },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuthProvider"
+            }
+          }
+        }
+      },
+      "AuthProvider": {
+        "type": "object",
+        "required": ["id", "label", "enabled", "status", "recommended", "modes"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "status": { "type": "string" },
+          "recommended": { "type": "boolean" },
+          "mode": { "type": "string" },
+          "modes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "AuthUser": {
+        "type": "object",
+        "required": ["id", "email", "displayName", "role", "authProviders"],
+        "properties": {
+          "id": { "type": "string" },
+          "email": { "type": "string" },
+          "displayName": { "type": "string" },
+          "role": { "type": "string" },
+          "authProviders": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "createdAt": { "type": "string" },
+          "lastLoginAt": { "type": "string" }
+        }
+      },
+      "AuthSession": {
+        "type": "object",
+        "required": ["createdAt", "expiresAt", "provider"],
+        "properties": {
+          "createdAt": { "type": "string" },
+          "expiresAt": { "type": "string" },
+          "provider": { "type": "string" }
+        }
+      },
+      "AuthEnvelope": {
+        "type": "object",
+        "required": ["status", "user", "session"],
+        "properties": {
+          "status": { "type": "string" },
+          "authProvider": { "type": "string" },
+          "user": {
+            "$ref": "#/components/schemas/AuthUser"
+          },
+          "session": {
+            "$ref": "#/components/schemas/AuthSession"
+          }
+        }
+      },
+      "LocalAuthRequest": {
+        "type": "object",
+        "required": ["email", "password"],
+        "properties": {
+          "email": { "type": "string" },
+          "password": { "type": "string" },
+          "displayName": { "type": "string" }
+        }
+      },
+      "OAuthAuthRequest": {
+        "type": "object",
+        "required": ["email", "displayName"],
+        "properties": {
+          "email": { "type": "string" },
+          "displayName": { "type": "string" },
+          "providerUserId": { "type": "string" },
+          "idToken": { "type": "string" }
+        }
+      },
+      "DocumentAnalysisRequest": {
+        "type": "object",
+        "properties": {
+          "workflowId": { "type": "string" },
+          "imageUrl": { "type": "string" },
+          "ocrText": { "type": "string" }
+        }
+      }
+    }
+  }
+}

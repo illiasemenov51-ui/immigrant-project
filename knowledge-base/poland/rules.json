@@ -1,0 +1,12 @@
+{
+  "country": "Польша",
+  "countryCode": "PL",
+  "lawVersion": "2026-07-14",
+  "lastVerified": "2026-07-14",
+  "scope": ["documents", "deadlines", "roadmaps", "notifications"],
+  "notes": [
+    "Правила зависят от воеводства и конкретного процесса.",
+    "Backend должен хранить версию знаний отдельно от промпта.",
+    "Любой high-risk вывод должен показывать источник и confidence."
+  ]
+}

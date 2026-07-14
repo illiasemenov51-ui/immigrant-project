@@ -1,0 +1,21 @@
+{
+  "country": "Польша",
+  "sources": [
+    {
+      "label": "gov.pl",
+      "url": "https://www.gov.pl/"
+    },
+    {
+      "label": "Urząd wojewódzki",
+      "url": null
+    },
+    {
+      "label": "UDSC",
+      "url": null
+    },
+    {
+      "label": "NFZ",
+      "url": null
+    }
+  ]
+}

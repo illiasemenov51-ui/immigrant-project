@@ -1,0 +1,29 @@
+{
+  "sessionTtlDays": 14,
+  "providers": {
+    "local": {
+      "enabled": true,
+      "status": "ready",
+      "label": "Email и пароль",
+      "description": "Надежный базовый вход для MVP",
+      "recommended": true,
+      "modes": ["login", "register"]
+    },
+    "google": {
+      "enabled": true,
+      "status": "ready",
+      "label": "Google",
+      "description": "Удобный вход без отдельного пароля",
+      "recommended": true,
+      "modes": ["login", "register"]
+    },
+    "facebook": {
+      "enabled": false,
+      "status": "planned",
+      "label": "Facebook",
+      "description": "Добавим позже, если появится спрос",
+      "recommended": false,
+      "modes": []
+    }
+  }
+}

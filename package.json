@@ -1,9 +1,0 @@
-{
-  "name": "immigo-ai-mvp",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "node backend/server.mjs",
-    "start": "node backend/server.mjs"
-  }
-}
